@@ -20,8 +20,12 @@ class Day {
     public void run2() {
     }
 
-    protected Stream<String> getInput() throws IOException {
-        return Files.readAllLines(Paths.get("day" + this.dayNumber + "." + this.extension)).stream();
+    protected Stream<String> getInput() {
+        try {
+            return Files.readAllLines(Paths.get("day" + this.dayNumber + "." + this.extension)).stream();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
