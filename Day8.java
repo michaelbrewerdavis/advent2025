@@ -10,6 +10,7 @@ import java.util.PriorityQueue;
 import java.util.Set;
 
 public class Day8 extends Day {
+
     record Position(int x, int y, int z) {
         @Override
         public String toString() {
@@ -18,6 +19,7 @@ public class Day8 extends Day {
     }
 
     static class Pair {
+
         private Position a;
         private Position b;
         private BigDecimal distance;
@@ -25,13 +27,21 @@ public class Day8 extends Day {
         public Pair(Position a, Position b) {
             this.a = a;
             this.b = b;
-            var deltaX = BigDecimal.valueOf(a.x).subtract(BigDecimal.valueOf(b.x));
-            var deltaY = BigDecimal.valueOf(a.y).subtract(BigDecimal.valueOf(b.y));
-            var deltaZ = BigDecimal.valueOf(a.z).subtract(BigDecimal.valueOf(b.z));
+            var deltaX = BigDecimal.valueOf(a.x).subtract(
+                BigDecimal.valueOf(b.x)
+            );
+            var deltaY = BigDecimal.valueOf(a.y).subtract(
+                BigDecimal.valueOf(b.y)
+            );
+            var deltaZ = BigDecimal.valueOf(a.z).subtract(
+                BigDecimal.valueOf(b.z)
+            );
 
-            this.distance = deltaX.multiply(deltaX).add(deltaY.multiply(deltaY)).add(deltaZ.multiply(deltaZ))
-                    .sqrt(new MathContext(10));
-
+            this.distance = deltaX
+                .multiply(deltaX)
+                .add(deltaY.multiply(deltaY))
+                .add(deltaZ.multiply(deltaZ))
+                .sqrt(new MathContext(10));
         }
 
         public Position getA() {
@@ -52,7 +62,8 @@ public class Day8 extends Day {
         }
     }
 
-    static Comparator<Pair> comp = (a, b) -> a.distance().subtract(b.distance()).signum();
+    static Comparator<Pair> comp = (a, b) ->
+        a.distance().subtract(b.distance()).signum();
 
     public Day8(int dayNumber, String extension) {
         super(dayNumber, extension);
@@ -75,7 +86,12 @@ public class Day8 extends Day {
         }
 
         groups.sort((gg1, gg2) -> gg2.size() - gg1.size());
-        int result = groups.stream().limit(3).map(g -> g.size()).reduce((a, b) -> a * b).get();
+        int result = groups
+            .stream()
+            .limit(3)
+            .map(g -> g.size())
+            .reduce((a, b) -> a * b)
+            .get();
         IO.println(result);
     }
 
@@ -92,8 +108,11 @@ public class Day8 extends Day {
             IO.println(joined);
         }
 
-        IO.println(BigInteger.valueOf(joined.getA().x).multiply(BigInteger.valueOf(joined.getB().x)));
-
+        IO.println(
+            BigInteger.valueOf(joined.getA().x).multiply(
+                BigInteger.valueOf(joined.getB().x)
+            )
+        );
     }
 
     private PriorityQueue<Pair> buildDistanceQueue(List<Position> positions) {
@@ -116,11 +135,22 @@ public class Day8 extends Day {
         return groups;
     }
 
-    private Pair consolidateStep(PriorityQueue<Pair> queue, List<Set<Position>> groups) {
+    private Pair consolidateStep(
+        PriorityQueue<Pair> queue,
+        List<Set<Position>> groups
+    ) {
         Pair p = queue.remove();
 
-        Set<Position> g1 = groups.stream().filter(s -> s.contains(p.getA())).findFirst().get();
-        Set<Position> g2 = groups.stream().filter(s -> s.contains(p.getB())).findFirst().get();
+        Set<Position> g1 = groups
+            .stream()
+            .filter(s -> s.contains(p.getA()))
+            .findFirst()
+            .get();
+        Set<Position> g2 = groups
+            .stream()
+            .filter(s -> s.contains(p.getB()))
+            .findFirst()
+            .get();
 
         if (g1 == g2) {
             // do nothing
@@ -132,12 +162,15 @@ public class Day8 extends Day {
     }
 
     private List<Position> parseInput() {
-        return this.getInput().map(line -> line.split(","))
-                .map((String[] strs) -> Arrays.stream(strs)
-                        .map(x -> Integer.parseInt(x))
-                        .mapToInt(Integer::intValue)
-                        .toArray())
-                .map(xyz -> new Position(xyz[0], xyz[1], xyz[2]))
-                .toList();
+        return this.getInput()
+            .map(line -> line.split(","))
+            .map((String[] strs) ->
+                Arrays.stream(strs)
+                    .map(x -> Integer.parseInt(x))
+                    .mapToInt(Integer::intValue)
+                    .toArray()
+            )
+            .map(xyz -> new Position(xyz[0], xyz[1], xyz[2]))
+            .toList();
     }
 }

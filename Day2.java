@@ -1,4 +1,3 @@
-
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Arrays;
@@ -6,9 +5,7 @@ import java.util.List;
 
 class Day2 extends Day {
 
-    record Range(BigInteger min, BigInteger max) {
-
-    }
+    record Range(BigInteger min, BigInteger max) {}
 
     public Day2(int dayNumber, String extension) {
         super(dayNumber, extension);
@@ -21,7 +18,11 @@ class Day2 extends Day {
             BigInteger sum = BigInteger.ZERO;
 
             for (Range range : this.parseInput()) {
-                for (BigInteger i = range.min(); i.compareTo(range.max()) <= 0; i = i.add(BigInteger.ONE)) {
+                for (
+                    BigInteger i = range.min();
+                    i.compareTo(range.max()) <= 0;
+                    i = i.add(BigInteger.ONE)
+                ) {
                     String str = i.toString();
                     if (str.length() % 2 == 0) {
                         String first = str.substring(0, str.length() / 2);
@@ -47,11 +48,17 @@ class Day2 extends Day {
             BigInteger sum = BigInteger.ZERO;
 
             for (Range range : this.parseInput()) {
-                for (BigInteger i = range.min(); i.compareTo(range.max()) <= 0; i = i.add(BigInteger.ONE)) {
+                for (
+                    BigInteger i = range.min();
+                    i.compareTo(range.max()) <= 0;
+                    i = i.add(BigInteger.ONE)
+                ) {
                     String str = i.toString();
                     for (int j = 1; j <= str.length() / 2; j++) {
                         if (str.length() % j == 0) {
-                            String candidate = str.substring(0, j).repeat(str.length() / j);
+                            String candidate = str
+                                .substring(0, j)
+                                .repeat(str.length() / j);
                             if (candidate.equals(str)) {
                                 invalidCount++;
                                 sum = sum.add(i);
@@ -70,10 +77,13 @@ class Day2 extends Day {
 
     private List<Range> parseInput() throws IOException {
         return Arrays.stream(this.getInput().toList().get(0).split(","))
-                .map(rangeStr -> {
-                    String[] parts = rangeStr.split("-");
-                    return new Range(new BigInteger(parts[0]), new BigInteger(parts[1]));
-                }).toList();
+            .map(rangeStr -> {
+                String[] parts = rangeStr.split("-");
+                return new Range(
+                    new BigInteger(parts[0]),
+                    new BigInteger(parts[1])
+                );
+            })
+            .toList();
     }
-
 }

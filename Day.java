@@ -1,4 +1,3 @@
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -14,18 +13,17 @@ class Day {
         this.extension = extension;
     }
 
-    public void run1() {
-    }
+    public void run1() {}
 
-    public void run2() {
-    }
+    public void run2() {}
 
     protected Stream<String> getInput() {
         try {
-            return Files.readAllLines(Paths.get("day" + this.dayNumber + "." + this.extension)).stream();
+            return Files.readAllLines(
+                Paths.get("day" + this.dayNumber + "." + this.extension)
+            ).stream();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
 }

@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Day7 extends Day {
+
     public Day7(int dayNumber, String extension) {
         super(dayNumber, extension);
     }
@@ -46,12 +47,13 @@ public class Day7 extends Day {
     public void run2() {
         var board = parseInput();
         var topPos = board.get(0).indexOf("S");
-        List<List<BigInteger>> counts = Stream
-                .generate(() -> Stream.generate(() -> BigInteger.ZERO)
-                        .limit(board.get(0).size())
-                        .collect(Collectors.toList()))
-                .limit(board.size())
-                .collect(Collectors.toList());
+        List<List<BigInteger>> counts = Stream.generate(() ->
+            Stream.generate(() -> BigInteger.ZERO)
+                .limit(board.get(0).size())
+                .collect(Collectors.toList())
+        )
+            .limit(board.size())
+            .collect(Collectors.toList());
 
         for (int i = 0; i < board.get(0).size(); ++i) {
             counts.get(board.size() - 1).set(i, BigInteger.ONE);
@@ -73,13 +75,25 @@ public class Day7 extends Day {
     }
 
     private List<List<String>> parseInput() {
-        return this.getInput().map(line -> Arrays.asList(line.split(""))).toList();
+        return this.getInput()
+            .map(line -> Arrays.asList(line.split("")))
+            .toList();
     }
 
-    private <R extends Collection<S>, S extends Collection<T>, T> void printBoard(R board) {
-        board.stream().forEach(line -> IO.println(
-                String.join(
+    private <
+        R extends Collection<S>,
+        S extends Collection<T>,
+        T
+    > void printBoard(R board) {
+        board
+            .stream()
+            .forEach(line ->
+                IO.println(
+                    String.join(
                         " ",
-                        line.stream().map(Object::toString).toList())));
+                        line.stream().map(Object::toString).toList()
+                    )
+                )
+            );
     }
 }

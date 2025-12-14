@@ -25,3 +25,5 @@ replay_pid*
 
 day*.sample
 day*.input
+
+node_modules
